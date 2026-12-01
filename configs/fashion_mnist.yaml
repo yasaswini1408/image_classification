@@ -1,0 +1,15 @@
+dataset: fashion_mnist
+data_dir: data
+cache_dir: cache
+image_size: 64
+pool_seed: 42            # fixed seed for choosing the cached image pool
+pool_train_per_class: 1500
+pool_test_per_class: 300
+seeds: [0, 1, 2, 3, 4]
+split: {train: 2000, val: 500, test: 500}   # per experiment, class-balanced
+# Fashion-MNIST labels: 0 T-shirt, 1 Trouser, 2 Pullover, 3 Dress, 4 Coat,
+# 5 Sandal, 6 Shirt, 7 Sneaker, 8 Bag, 9 Ankle boot
+setups:
+  - {name: 2q, n_qubits: 2, classes: [2, 4]}
+  - {name: 4q, n_qubits: 4, classes: [0, 1, 2, 7]}
+  - {name: 8q, n_qubits: 8, classes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}

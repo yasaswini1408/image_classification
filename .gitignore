@@ -1,0 +1,11 @@
+# data and cached features (large, regenerable)
+data/
+cache/
+*.npz
+*.pt
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
