@@ -4,7 +4,7 @@ import csv
 import os
 
 FIELDS = ["dataset", "setup", "n_qubits", "classes", "method", "seed", "head", "n_layers",
-          "epochs", "val_acc", "test_acc", "macro_f1", "precision", "recall", "n_params",
+          "epochs", "batch_size", "lr_classical", "lr_circuit", "val_acc", "test_acc", "macro_f1", "precision", "recall", "n_params",
           "in_dim", "circuit_depth", "train_secs", "infer_secs"]
 KEY = ("dataset", "setup", "method", "seed")
 

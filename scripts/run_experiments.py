@@ -34,6 +34,8 @@ ap.add_argument("--methods", nargs="*", default=list(VARIANTS))
 ap.add_argument("--epochs", type=int, default=30)
 ap.add_argument("--layers", type=int, default=3)
 ap.add_argument("--batch-size", type=int, default=64)
+ap.add_argument("--lr-classical", type=float, default=3e-3)
+ap.add_argument("--lr-circuit", type=float, default=3e-2)
 ap.add_argument("--out-dir", default="results")
 a = ap.parse_args()
 
@@ -67,10 +69,13 @@ for seed in seeds:
             net = (HybridQNN(red.out_dim, q, split["n_classes"], project, a.layers)
                    if head == "vqc" else ClassicalControl(red.out_dim, q, split["n_classes"], a.layers))
             t = time.time()
-            m = train_model(net, red, split, seed, epochs=a.epochs, bs=a.batch_size)
+            m = train_model(net, red, split, seed, epochs=a.epochs, bs=a.batch_size,
+                            lr_classical=a.lr_classical, lr_circuit=a.lr_circuit)
             row = dict(dataset=cfg["dataset"], setup=setup["name"], n_qubits=q,
                        classes="-".join(map(str, setup["classes"])), method=method, seed=seed,
-                       head=head, n_layers=a.layers, epochs=a.epochs, in_dim=red.out_dim, **m)
+                       head=head, n_layers=a.layers, epochs=a.epochs, in_dim=red.out_dim,
+                       batch_size=a.batch_size, lr_classical=a.lr_classical,
+                       lr_circuit=a.lr_circuit, **m)
             append_row(out_path, row)
             print(f"seed {seed} {setup['name']} {method:<18} val={m['val_acc']:.3f} "
                   f"test={m['test_acc']:.3f} f1={m['macro_f1']:.3f} params={m['n_params']} "
