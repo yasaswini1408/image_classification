@@ -1,17 +1,14 @@
 """Frozen MobileNetV2 feature extraction with disk caching (1280-d per image)."""
 import os
 import numpy as np
-import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader
-from torchvision import models
-from tqdm import tqdm
-
-from .data import build_transform, load_raw, pick_pool_indices, TransformedSubset
+# torch / torchvision are imported lazily inside the functions that need them,
+# so loading a cached feature file works without them.
 
 
 def get_backbone(device):
     """MobileNetV2 with ImageNet weights, classifier removed -> 1280-d output."""
+    import torch.nn as nn
+    from torchvision import models
     model = models.mobilenet_v2(weights=models.MobileNet_V2_Weights.IMAGENET1K_V1)
     model.classifier = nn.Identity()
     model.eval().to(device)
@@ -20,8 +17,15 @@ def get_backbone(device):
     return model
 
 
-@torch.no_grad()
 def extract(model, dataset, device, batch_size=256):
+    import torch
+    from torch.utils.data import DataLoader
+    from tqdm import tqdm
+    with torch.no_grad():
+        return _extract(model, dataset, device, batch_size, DataLoader, tqdm)
+
+
+def _extract(model, dataset, device, batch_size, DataLoader, tqdm):
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=2)
     feats = []
     for x in tqdm(loader, desc="extracting"):
@@ -39,6 +43,8 @@ def build_feature_cache(cfg, force=False):
     if os.path.exists(path) and not force:
         print(f"Cache exists: {path} (use --force to rebuild)")
         return path
+    import torch
+    from .data import build_transform, load_raw, pick_pool_indices, TransformedSubset
     os.makedirs(cfg["cache_dir"], exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"Device: {device}")

@@ -41,7 +41,7 @@ class AngleScaler:
 
 def mi_rank(Xtr, ytr, seed):
     """Feature indices sorted by mutual information with the label (best first)."""
-    mi = mutual_info_classif(Xtr, ytr, random_state=seed)
+    mi = mutual_info_classif(Xtr, ytr, random_state=seed, n_jobs=-1)
     return np.argsort(-mi), mi
 
 
@@ -84,7 +84,7 @@ def reduce_autoencoder(s, n_qubits, seed, ae_hidden=128, ae_epochs=40, **kw):
     with torch.no_grad():
         Z = [enc(torch.from_numpy(s[k])).numpy() for k in ("Xtr", "Xva", "Xte")]
     sc = AngleScaler().fit(Z[0])
-    return Reduced(*[sc.transform(z) for z in Z], mode="fixed", info={"final_mse": float(loss)})
+    return Reduced(*[sc.transform(z) for z in Z], mode="fixed", info={"final_mse": float(loss.detach())})
 
 
 def reduce_direct(s, n_qubits, seed, **kw):

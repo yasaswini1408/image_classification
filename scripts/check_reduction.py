@@ -29,7 +29,7 @@ print(f"{'method':<14}{'mode':<9}{'out_dim':>8}{'probe val acc':>15}{'secs':>7} 
 for m in METHODS:
     t = time.time()
     r = reduce_features(m, split, setup["n_qubits"], a.seed,
-                        mi_top_k=256, corr_threshold=0.9)
+                        **cfg["reduction"])
     clf = LogisticRegression(max_iter=2000).fit(r.Xtr, split["ytr"])
     acc = clf.score(r.Xva, split["yva"])
     print(f"{m:<14}{r.mode:<9}{r.out_dim:>8}{acc:>15.3f}{time.time()-t:>7.1f}  {r.info}")
