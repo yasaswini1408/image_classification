@@ -8,3 +8,4 @@ scipy
 pyyaml
 matplotlib
 tqdm
+tabulate
