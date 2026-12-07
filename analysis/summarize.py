@@ -42,7 +42,8 @@ for ds, d in df.groupby("dataset"):
                          recall=pm(g.recall) if g.recall.notna().all() else "n/a",
                          params=f"{g.n_params.mean():.0f}",
                          depth="-" if g.circuit_depth.isna().all() else f"{g.circuit_depth.iloc[0]:.0f}",
-                         train_secs=f"{g.train_secs.mean():.0f}"))
+                         train_secs=f"{g.train_secs.mean():.0f}",
+                         infer_ms=(f"{g.infer_secs.mean()*1000:.0f}" if "infer_secs" in g and g.infer_secs.notna().all() else "n/a")))
     t = pd.DataFrame(rows)
     t.to_csv(os.path.join(a.out_dir, "tables", f"{ds}_summary.csv"), index=False)
     md += [f"\n## {ds}: mean ± std over seeds (test split)\n", t.to_markdown(index=False)]
