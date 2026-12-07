@@ -1,0 +1,16 @@
+setup,comparison,n_seeds,mean_diff,ci95,p_paired_t
+2q,Proposed+VQC - PCA+VQC,5,0.1692,±0.023,0.0
+2q,Proposed+VQC - AE+VQC,5,0.142,±0.026,0.0001
+2q,Proposed+VQC - MI-only+VQC,5,-0.0096,±0.011,0.0777
+2q,Proposed+VQC - DirectLinear+VQC,5,-0.0136,±0.010,0.0166
+2q,Proposed+VQC - Classical control (MLP),5,0.0012,±0.012,0.799
+4q,Proposed+VQC - PCA+VQC,5,0.2372,±0.037,0.0001
+4q,Proposed+VQC - AE+VQC,5,0.1492,±0.007,0.0
+4q,Proposed+VQC - MI-only+VQC,5,-0.008,±0.016,0.2466
+4q,Proposed+VQC - DirectLinear+VQC,5,-0.0028,±0.006,0.2455
+4q,Proposed+VQC - Classical control (MLP),5,-0.0024,±0.023,0.7899
+8q,Proposed+VQC - PCA+VQC,5,0.2144,±0.064,0.0007
+8q,Proposed+VQC - AE+VQC,5,0.1948,±0.096,0.0048
+8q,Proposed+VQC - MI-only+VQC,5,-0.0096,±0.072,0.7293
+8q,Proposed+VQC - DirectLinear+VQC,5,0.0544,±0.058,0.0607
+8q,Proposed+VQC - Classical control (MLP),5,-0.0712,±0.052,0.0189
