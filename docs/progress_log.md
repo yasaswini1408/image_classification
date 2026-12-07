@@ -10,3 +10,9 @@
 - [ ] scripts/check_bottleneck.py: classical proxy comparison PCA/AE vs proposed
 - [ ] Parameter-matched MLP control
 Blockers: none
+
+## Weeks 2-3
+- [x] Full experiments: 2 datasets x 3 qubit budgets x 6 methods x 5 seeds = 180 runs
+- [x] Found and fixed a config error (MNIST pruning threshold 0.9 -> 0.6); re-ran affected methods
+- [x] Analysis: tables, paired tests, figures (analysis/)
+- [ ] Paper draft
