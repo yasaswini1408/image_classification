@@ -51,7 +51,7 @@ No quantum-advantage claim is made.
 
 ## Reproduce
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt          # or requirements-lock.txt for the exact versions used
 python scripts/extract_features.py --config configs/fashion_mnist.yaml
 python scripts/extract_features.py --config configs/mnist.yaml
 python scripts/run_experiments.py --config configs/fashion_mnist.yaml --seeds 5 --epochs 100 --layers 3 --out-dir results

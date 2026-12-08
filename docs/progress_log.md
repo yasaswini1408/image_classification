@@ -16,3 +16,9 @@ Blockers: none
 - [x] Found and fixed a config error (MNIST pruning threshold 0.9 -> 0.6); re-ran affected methods
 - [x] Analysis: tables, paired tests, figures (analysis/)
 - [ ] Paper draft
+
+## Week 4
+- [x] Final analysis: tables (with inference time), paired tests, figures
+- [x] README with results, settings, reproduction steps and limitations
+- [x] Library versions recorded (requirements-lock.txt)
+- Project experiments complete: 180 runs, 2 datasets, 5 seeds.
