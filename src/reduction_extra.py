@@ -6,6 +6,7 @@
  lda               : supervised linear reducer. Limited to (classes - 1) dimensions; unused
                      qubits are set to angle 0.
  random_projection : Gaussian random projection (unsupervised, label-free).
+ mi_prune_lda      : Proposed's MI ranking + correlation pruning, then LDA instead of a trained projection.
  full              : all 1280 features, no reduction (used by the classical full-feature MLP).
 """
 import numpy as np
@@ -55,6 +56,18 @@ def reduce_lda(s, n_qubits, seed, **kw):
     return Reduced(*a, mode="fixed", info={"lda_dims": m})
 
 
+def reduce_mi_prune_lda(s, n_qubits, seed, mi_top_k=256, corr_threshold=0.6, **kw):
+    """Same first two steps as Proposed (MI ranking, correlation pruning), but the last step is a
+    closed-form supervised LDA squeeze to the qubit budget instead of a trainable projection."""
+    order, _ = mi_rank(s["Xtr"], s["ytr"], seed)
+    sel = correlation_prune(s["Xtr"], order[:mi_top_k], corr_threshold)
+    m = min(n_qubits, s["n_classes"] - 1)
+    lda = LinearDiscriminantAnalysis(solver="eigen", shrinkage="auto", n_components=m)
+    lda.fit(s["Xtr"][:, sel], s["ytr"])
+    Z = [lda.transform(s[k][:, sel]) for k in ("Xtr", "Xva", "Xte")]
+    return Reduced(*_angles(Z, n_qubits), mode="fixed", info={"selected": len(sel), "lda_dims": m})
+
+
 def reduce_random_projection(s, n_qubits, seed, **kw):
     rp = GaussianRandomProjection(n_components=n_qubits, random_state=seed).fit(s["Xtr"])
     Z = [rp.transform(s[k]) for k in ("Xtr", "Xva", "Xte")]
@@ -68,6 +81,7 @@ def reduce_full(s, n_qubits, seed, **kw):
 EXTRA_METHODS = {
     "mrmr": reduce_mrmr,
     "lda": reduce_lda,
+    "mi_prune_lda": reduce_mi_prune_lda,
     "random_projection": reduce_random_projection,
     "full": reduce_full,
 }

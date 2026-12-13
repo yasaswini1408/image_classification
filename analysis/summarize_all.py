@@ -12,10 +12,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ORDER = ["pca", "autoencoder", "random_projection", "lda", "mrmr", "mi_only", "direct_linear",
-         "proposed", "classical_control", "mlp_full"]
+         "proposed", "mi_prune_lda", "classical_control", "mlp_full"]
 NAME = {"pca": "PCA+VQC", "autoencoder": "AE+VQC", "random_projection": "RandomProj+VQC",
         "lda": "LDA+VQC", "mrmr": "mRMR+VQC", "mi_only": "MI-only+VQC",
-        "direct_linear": "DirectLinear+VQC", "proposed": "Proposed+VQC",
+        "direct_linear": "DirectLinear+VQC", "proposed": "Proposed+VQC", "mi_prune_lda": "MI+Prune+LDA+VQC",
         "classical_control": "Classical control (MLP, reduced)", "mlp_full": "Full-feature MLP (no budget)"}
 
 ap = argparse.ArgumentParser()

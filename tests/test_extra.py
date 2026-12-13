@@ -40,6 +40,14 @@ def test_lda_limits_dimensions_and_pads_with_zero_angles():
     assert r.Xtr.min() >= 0 and r.Xtr.max() <= np.pi + 1e-6
 
 
+def test_mi_prune_lda_shape_padding_and_range():
+    s4 = get_split((1, 3, 5, 7))
+    r = reduce_extra("mi_prune_lda", s4, 4, 0, mi_top_k=30, corr_threshold=0.6)
+    assert r.mode == "fixed" and r.out_dim == 4 and r.info["lda_dims"] == 3
+    assert np.all(r.Xtr[:, 3] == 0) and r.Xtr.min() >= 0 and r.Xtr.max() <= np.pi + 1e-6
+    assert r.info["selected"] <= 30
+
+
 def test_random_projection_shape_and_range():
     r = reduce_extra("random_projection", get_split((1, 3, 5, 7)), 4, 0)
     assert r.mode == "fixed" and r.out_dim == 4 and r.Xtr.min() >= 0 and r.Xtr.max() <= np.pi + 1e-6

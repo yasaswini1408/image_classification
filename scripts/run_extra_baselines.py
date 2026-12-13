@@ -22,6 +22,7 @@ from src.results_io import load_done, make_key, append_row
 VARIANTS = {                       # method -> (reduction, head)
     "mrmr": ("mrmr", "vqc"),
     "lda": ("lda", "vqc"),
+    "mi_prune_lda": ("mi_prune_lda", "vqc"),
     "random_projection": ("random_projection", "vqc"),
     "mlp_full": ("full", "mlp"),
 }
